@@ -1,0 +1,74 @@
+:root {
+  /* Color Palette — Dark Cinematic */
+  --bg-primary: #07080d;
+  --bg-secondary: #0d0f17;
+  --bg-elevated: #141724;
+  --bg-card: rgba(20, 23, 36, 0.72);
+  --bg-glass: rgba(10, 12, 20, 0.76);
+
+  /* Typography */
+  --text-primary: #f4f4f6;
+  --text-secondary: #a8adbd;
+  --text-muted: #6f768a;
+
+  /* Accents */
+  --accent-primary: #6366f1;
+  --accent-secondary: #22d3ee;
+  --accent-tertiary: #a855f7;
+  --accent-glow: rgba(99, 102, 241, 0.28);
+  --cyan-glow: rgba(34, 211, 238, 0.22);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(99, 102, 241, 0.48);
+
+  /* Semantic Status */
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+
+  /* Fonts */
+  --font-display: 'Syne', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.65rem, 6.8vw, 6.2rem);
+  --text-h1: clamp(2.25rem, 5vw, 4.5rem);
+  --text-h2: clamp(1.85rem, 4vw, 3.5rem);
+  --text-h3: clamp(1.2rem, 2vw, 1.65rem);
+  --text-lead: clamp(1.05rem, 1.35vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-mono: clamp(0.75rem, 0.9vw, 0.85rem);
+
+  /* Spacing & Container */
+  --container-max: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(4.5rem, 9vw, 8.5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.72);
+  --shadow-glow: 0 0 40px -8px var(--accent-glow);
+
+  /* Z-Index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 50;
+  --z-drawer: 65;
+  --z-modal: 80;
+  --z-toast: 90;
+  --z-cursor: 95;
+  --z-preloader: 100;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}

@@ -1,0 +1,51 @@
+.timeline__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.timeline__filter-btn {
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.timeline__filter-btn--active,
+.timeline__filter-btn:hover {
+  border-color: var(--accent-secondary);
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--text-primary);
+}
+
+.timeline__track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-left: 6px;
+}
+
+.timeline__spine-bg {
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  background: var(--border-subtle);
+}
+
+.timeline__spine-fill {
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  transform-origin: top center;
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+}

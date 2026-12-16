@@ -1,0 +1,295 @@
+.door-card {
+  position: relative;
+  min-height: 430px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  overflow: hidden;
+  perspective: 1450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  touch-action: manipulation;
+}
+
+.door-card:hover,
+.door-card--open {
+  border-color: var(--door-accent, var(--border-accent));
+  box-shadow: 0 28px 65px -24px rgba(0, 0, 0, 0.9);
+}
+
+.door-card__interior {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.16), transparent 65%),
+    var(--bg-elevated);
+}
+
+.door-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.door-card__tag {
+  color: var(--door-accent, var(--accent-secondary));
+}
+
+.door-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.door-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.door-card__list li::before {
+  content: '▹';
+  color: var(--door-accent, var(--accent-secondary));
+  flex-shrink: 0;
+}
+
+.door-card__project-preview {
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(7, 8, 13, 0.74);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.door-card__project-preview:hover {
+  border-color: var(--door-accent, var(--accent-secondary));
+  transform: translateY(-2px);
+}
+
+.door-card__preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.door-card__preview-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--door-accent, var(--accent-secondary));
+  text-transform: uppercase;
+}
+
+.door-card__preview-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.door-card__preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.door-card__preview-btn:hover {
+  border-color: var(--accent-secondary);
+}
+
+.door-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.door-card__chip {
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-primary);
+}
+
+/* Twin 3D Architectural Hinged Doors */
+.door-card__doors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.door-card__panel {
+  position: relative;
+  background: linear-gradient(155deg, #171b2b 0%, #0b0d15 100%);
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.6);
+}
+
+.door-card__panel::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.door-card__panel--left {
+  transform-origin: left center;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.door-card__panel--right {
+  transform-origin: right center;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* 5 Visually Distinctive Door Skins */
+.door-card--vault .door-card__panel {
+  background: linear-gradient(160deg, #191d36 0%, #0a0c16 100%);
+}
+.door-card--vault .door-card__panel::after {
+  border-radius: 50% 8px 8px 50%;
+  border-color: rgba(99, 102, 241, 0.22);
+}
+
+.door-card--telemetry .door-card__panel {
+  background-image: linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(155deg, #101d28 0%, #090d14 100%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+.door-card--monolith .door-card__panel {
+  background: repeating-linear-gradient(
+      -45deg,
+      rgba(245, 158, 11, 0.035),
+      rgba(245, 158, 11, 0.035) 10px,
+      transparent 10px,
+      transparent 22px
+    ),
+    linear-gradient(165deg, #1b1812 0%, #0b0b10 100%);
+}
+
+.door-card--circuit .door-card__panel {
+  background: radial-gradient(circle at 80% 25%, rgba(52, 211, 153, 0.12), transparent 55%),
+    linear-gradient(155deg, #101f1b 0%, #080d0d 100%);
+}
+.door-card--circuit .door-card__panel::after {
+  border-style: dashed;
+  border-color: rgba(52, 211, 153, 0.22);
+}
+
+.door-card--prism .door-card__panel {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.06) 50%, #0a0c14 100%);
+}
+
+.door-card__front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+}
+
+.door-card__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: radial-gradient(circle, var(--door-accent, var(--accent-secondary)) 0%, rgba(7, 8, 13, 0.92) 72%);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 0 28px -4px var(--door-accent, var(--accent-glow));
+  pointer-events: none;
+}
+
+.door-card__front-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.door-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.door-card__hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--door-accent, var(--accent-secondary));
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.door-card__front-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.1vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.door-card__front-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.door-card__close-btn {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.door-card__close-btn:hover {
+  border-color: var(--accent-secondary);
+}

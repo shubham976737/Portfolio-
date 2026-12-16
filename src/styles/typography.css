@@ -1,0 +1,50 @@
+@layer typography {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+  }
+
+  .display-hero {
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+  }
+
+  .display-h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .display-h3 {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .text-lead {
+    font-size: var(--text-lead);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .text-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .text-gradient {
+    background: linear-gradient(125deg, #ffffff 10%, var(--accent-secondary) 55%, var(--accent-primary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "shubham-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shubham Boraste — AI & Data Science Engineer, Python & IoT Developer, Creative Technologist",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.18",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}

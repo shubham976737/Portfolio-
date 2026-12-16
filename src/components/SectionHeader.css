@@ -1,0 +1,25 @@
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 780px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section-header__index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--accent-secondary);
+}
+
+.section-header__index::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent-secondary);
+}
+
+.section-header__subtitle {
+  max-width: 62ch;
+}

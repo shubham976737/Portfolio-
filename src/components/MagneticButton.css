@@ -1,0 +1,62 @@
+.magnetic-btn {
+  --btn-mx: 50%;
+  --btn-my: 50%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease,
+    box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle 90px at var(--btn-mx) var(--btn-my), rgba(255, 255, 255, 0.22), transparent 70%);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.magnetic-btn:hover::before {
+  opacity: 1;
+}
+
+.magnetic-btn--primary {
+  background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px -10px var(--accent-glow);
+}
+
+.magnetic-btn--primary:hover {
+  box-shadow: 0 18px 38px -8px rgba(99, 102, 241, 0.52);
+}
+
+.magnetic-btn--secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px);
+}
+
+.magnetic-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--accent-secondary);
+}
+
+.magnetic-btn__inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
